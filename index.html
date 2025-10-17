@@ -1,1 +1,415 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Please wait... <3</title></head><body><script>window.onload=function(){!function(){function t(t){t?(f[0]=f[16]=f[1]=f[2]=f[3]=f[4]=f[5]=f[6]=f[7]=f[8]=f[9]=f[10]=f[11]=f[12]=f[13]=f[14]=f[15]=0,this.blocks=f):this.blocks=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],this.h0=1732584193,this.h1=4023233417,this.h2=2562383102,this.h3=271733878,this.h4=3285377520,this.block=this.start=this.bytes=this.hBytes=0,this.finalized=this.hashed=!1,this.first=!0}var h="object"==typeof window?window:{},s=!h.JS_SHA1_NO_NODE_JS&&"object"==typeof process&&process.versions&&process.versions.node;s&&(h=global);var i=!h.JS_SHA1_NO_COMMON_JS&&"object"==typeof module&&module.exports,e="function"==typeof define&&define.amd,r="0123456789abcdef".split(""),o=[-2147483648,8388608,32768,128],n=[24,16,8,0],a=["hex","array","digest","arrayBuffer"],f=[],u=function(h){return function(s){return new t(!0).update(s)[h]()}},c=function(){var h=u("hex");s&&(h=p(h)),h.create=function(){return new t},h.update=function(t){return h.create().update(t)};for(var i=0;i<a.length;++i){var e=a[i];h[e]=u(e)}return h},p=function(t){var h=eval("require('crypto')"),s=eval("require('buffer').Buffer"),i=function(i){if("string"==typeof i)return h.createHash("s1").update(i,"utf8").digest("hex");if(i.constructor===ArrayBuffer)i=new Uint8Array(i);else if(void 0===i.length)return t(i);return h.createHash("s1").update(new s(i)).digest("hex")};return i};t.prototype.update=function(t){if(!this.finalized){var s="string"!=typeof t;s&&t.constructor===h.ArrayBuffer&&(t=new Uint8Array(t));for(var i,e,r=0,o=t.length||0,a=this.blocks;r<o;){if(this.hashed&&(this.hashed=!1,a[0]=this.block,a[16]=a[1]=a[2]=a[3]=a[4]=a[5]=a[6]=a[7]=a[8]=a[9]=a[10]=a[11]=a[12]=a[13]=a[14]=a[15]=0),s)for(e=this.start;r<o&&e<64;++r)a[e>>2]|=t[r]<<n[3&e++];else for(e=this.start;r<o&&e<64;++r)(i=t.charCodeAt(r))<128?a[e>>2]|=i<<n[3&e++]:i<2048?(a[e>>2]|=(192|i>>6)<<n[3&e++],a[e>>2]|=(128|63&i)<<n[3&e++]):i<55296||i>=57344?(a[e>>2]|=(224|i>>12)<<n[3&e++],a[e>>2]|=(128|i>>6&63)<<n[3&e++],a[e>>2]|=(128|63&i)<<n[3&e++]):(i=65536+((1023&i)<<10|1023&t.charCodeAt(++r)),a[e>>2]|=(240|i>>18)<<n[3&e++],a[e>>2]|=(128|i>>12&63)<<n[3&e++],a[e>>2]|=(128|i>>6&63)<<n[3&e++],a[e>>2]|=(128|63&i)<<n[3&e++]);this.lastByteIndex=e,this.bytes+=e-this.start,e>=64?(this.block=a[16],this.start=e-64,this.hash(),this.hashed=!0):this.start=e}return this.bytes>4294967295&&(this.hBytes+=this.bytes/4294967296<<0,this.bytes=this.bytes%4294967296),this}},t.prototype.finalize=function(){if(!this.finalized){this.finalized=!0;var t=this.blocks,h=this.lastByteIndex;t[16]=this.block,t[h>>2]|=o[3&h],this.block=t[16],h>=56&&(this.hashed||this.hash(),t[0]=this.block,t[16]=t[1]=t[2]=t[3]=t[4]=t[5]=t[6]=t[7]=t[8]=t[9]=t[10]=t[11]=t[12]=t[13]=t[14]=t[15]=0),t[14]=this.hBytes<<3|this.bytes>>>29,t[15]=this.bytes<<3,this.hash()}},t.prototype.hash=function(){var t,h,s=this.h0,i=this.h1,e=this.h2,r=this.h3,o=this.h4,n=this.blocks;for(t=16;t<80;++t)h=n[t-3]^n[t-8]^n[t-14]^n[t-16],n[t]=h<<1|h>>>31;for(t=0;t<20;t+=5)s=(h=(i=(h=(e=(h=(r=(h=(o=(h=s<<5|s>>>27)+(i&e|~i&r)+o+1518500249+n[t]<<0)<<5|o>>>27)+(s&(i=i<<30|i>>>2)|~s&e)+r+1518500249+n[t+1]<<0)<<5|r>>>27)+(o&(s=s<<30|s>>>2)|~o&i)+e+1518500249+n[t+2]<<0)<<5|e>>>27)+(r&(o=o<<30|o>>>2)|~r&s)+i+1518500249+n[t+3]<<0)<<5|i>>>27)+(e&(r=r<<30|r>>>2)|~e&o)+s+1518500249+n[t+4]<<0,e=e<<30|e>>>2;for(;t<40;t+=5)s=(h=(i=(h=(e=(h=(r=(h=(o=(h=s<<5|s>>>27)+(i^e^r)+o+1859775393+n[t]<<0)<<5|o>>>27)+(s^(i=i<<30|i>>>2)^e)+r+1859775393+n[t+1]<<0)<<5|r>>>27)+(o^(s=s<<30|s>>>2)^i)+e+1859775393+n[t+2]<<0)<<5|e>>>27)+(r^(o=o<<30|o>>>2)^s)+i+1859775393+n[t+3]<<0)<<5|i>>>27)+(e^(r=r<<30|r>>>2)^o)+s+1859775393+n[t+4]<<0,e=e<<30|e>>>2;for(;t<60;t+=5)s=(h=(i=(h=(e=(h=(r=(h=(o=(h=s<<5|s>>>27)+(i&e|i&r|e&r)+o-1894007588+n[t]<<0)<<5|o>>>27)+(s&(i=i<<30|i>>>2)|s&e|i&e)+r-1894007588+n[t+1]<<0)<<5|r>>>27)+(o&(s=s<<30|s>>>2)|o&i|s&i)+e-1894007588+n[t+2]<<0)<<5|e>>>27)+(r&(o=o<<30|o>>>2)|r&s|o&s)+i-1894007588+n[t+3]<<0)<<5|i>>>27)+(e&(r=r<<30|r>>>2)|e&o|r&o)+s-1894007588+n[t+4]<<0,e=e<<30|e>>>2;for(;t<80;t+=5)s=(h=(i=(h=(e=(h=(r=(h=(o=(h=s<<5|s>>>27)+(i^e^r)+o-899497514+n[t]<<0)<<5|o>>>27)+(s^(i=i<<30|i>>>2)^e)+r-899497514+n[t+1]<<0)<<5|r>>>27)+(o^(s=s<<30|s>>>2)^i)+e-899497514+n[t+2]<<0)<<5|e>>>27)+(r^(o=o<<30|o>>>2)^s)+i-899497514+n[t+3]<<0)<<5|i>>>27)+(e^(r=r<<30|r>>>2)^o)+s-899497514+n[t+4]<<0,e=e<<30|e>>>2;this.h0=this.h0+s<<0,this.h1=this.h1+i<<0,this.h2=this.h2+e<<0,this.h3=this.h3+r<<0,this.h4=this.h4+o<<0},t.prototype.hex=function(){this.finalize();var t=this.h0,h=this.h1,s=this.h2,i=this.h3,e=this.h4;return r[t>>28&15]+r[t>>24&15]+r[t>>20&15]+r[t>>16&15]+r[t>>12&15]+r[t>>8&15]+r[t>>4&15]+r[15&t]+r[h>>28&15]+r[h>>24&15]+r[h>>20&15]+r[h>>16&15]+r[h>>12&15]+r[h>>8&15]+r[h>>4&15]+r[15&h]+r[s>>28&15]+r[s>>24&15]+r[s>>20&15]+r[s>>16&15]+r[s>>12&15]+r[s>>8&15]+r[s>>4&15]+r[15&s]+r[i>>28&15]+r[i>>24&15]+r[i>>20&15]+r[i>>16&15]+r[i>>12&15]+r[i>>8&15]+r[i>>4&15]+r[15&i]+r[e>>28&15]+r[e>>24&15]+r[e>>20&15]+r[e>>16&15]+r[e>>12&15]+r[e>>8&15]+r[e>>4&15]+r[15&e]},t.prototype.toString=t.prototype.hex,t.prototype.digest=function(){this.finalize();var t=this.h0,h=this.h1,s=this.h2,i=this.h3,e=this.h4;return[t>>24&255,t>>16&255,t>>8&255,255&t,h>>24&255,h>>16&255,h>>8&255,255&h,s>>24&255,s>>16&255,s>>8&255,255&s,i>>24&255,i>>16&255,i>>8&255,255&i,e>>24&255,e>>16&255,e>>8&255,255&e]},t.prototype.array=t.prototype.digest,t.prototype.arrayBuffer=function(){this.finalize();var t=new ArrayBuffer(20),h=new DataView(t);return h.setUint32(0,this.h0),h.setUint32(4,this.h1),h.setUint32(8,this.h2),h.setUint32(12,this.h3),h.setUint32(16,this.h4),t};var y=c();i?module.exports=y:(h.s1=y,e&&define(function(){return y}))}();const a0_0x2a54=['5A194A7357E590E32432470CB440A78E215A6B37','yX3=','array'];(function(_0x41abf3,_0x2a548e){const _0x4457dc=function(_0x804ad2){while(--_0x804ad2){_0x41abf3['push'](_0x41abf3['shift']());}};_0x4457dc(++_0x2a548e);}(a0_0x2a54,0x178));const a0_0x4457=function(_0x41abf3,_0x2a548e){_0x41abf3=_0x41abf3-0x0;let _0x4457dc=a0_0x2a54[_0x41abf3];return _0x4457dc;};let c=a0_0x4457('0x2');let i=0x0;let n1=parseInt('0x'+c[0x0]);while(!![]){let s=s1[a0_0x4457('0x1')](c+i);if(s[n1]===0xb0&&s[n1+0x1]===0xb){document['cookie']=a0_0x4457('0x0')+c+i+'; path=/; domain=.mysellauth.com';break;}i++;};;window.setTimeout(function(){window.location.reload()}, 1000)}</script><title>Loading Page</title><style>body{margin:0}.loader-wrapper{width:100vw;height:100vh;position:fixed;top:0;left:0;z-index:9999;background:#070d19;display:flex;align-items:center;justify-content:center}.loader-wrapper .loader{margin:50px auto;text-indent:-9999em;width:50px;height:50px;border-radius:50%;background:#6571ff;background:linear-gradient(to right,#6571ff 10%,rgba(0,0,0,0) 42%);animation:loading 1.4s infinite linear;transform:translateZ(0)}.loader-wrapper .loader:before{width:50%;height:50%;background:#6571ff;border-radius:100% 0 0 0;position:absolute;top:0;left:0;content:""}.loader-wrapper .loader:after{background:#070d19;width:75%;height:75%;border-radius:50%;content:"";margin:auto;position:absolute;top:0;left:0;bottom:0;right:0}@keyframes loading{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}</style><div class="loader-wrapper"><div class="loader">Loading...</div></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meena Idly Center — Authentic South Indian Tiffin</title>
+  <meta name="description" content="Steaming hot idlis, crispy dosas, and homely South Indian tiffin. Visit Meena Idly Center for fresh, delicious breakfasts and dinners." />
+  <meta name="theme-color" content="#dc2626" />
+  <style>
+    :root {
+      --red-50: #fff1f2;
+      --red-100: #ffe4e6;
+      --red-200: #fecdd3;
+      --red-500: #ef4444; /* accent */
+      --red-600: #dc2626; /* brand */
+      --red-700: #b91c1c;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --bg: #ffffff;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: var(--red-600); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(150%) blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .nav {
+      max-width: 1100px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.2px;
+    }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--red-600); color: #fff; box-shadow: var(--shadow); }
+    .brand-name { font-size: 1.05rem; }
+
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { font-weight: 600; color: var(--ink); opacity: 0.9; }
+    .nav-links a:hover { opacity: 1; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 700; border: 0; padding: 12px 18px; border-radius: 999px; cursor: pointer;
+      transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+    }
+    .btn-primary { background: var(--red-600); color: white; box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(220, 38, 38, 0.3); }
+    .btn-outline { background: white; color: var(--red-600); border: 2px solid var(--red-200); }
+    .btn-outline:hover { transform: translateY(-2px); border-color: var(--red-500); }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      background: radial-gradient(1200px 600px at 80% -20%, var(--red-100), transparent 60%),
+                  radial-gradient(900px 600px at -20% 20%, var(--red-50), transparent 60%),
+                  #fff;
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; padding: 72px 20px 140px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .hero-eyebrow { display: inline-flex; gap: 8px; align-items: center; font-weight: 800; color: var(--red-700); background: var(--red-100); border: 1px solid var(--red-200); padding: 6px 10px; border-radius: 999px; }
+    .hero h1 { font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.12; margin: 14px 0 12px; }
+    .hero p { color: var(--ink-2); font-size: clamp(1rem, 1.2vw, 1.125rem); margin: 0 0 24px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Floating Idli Illustration */
+    .hero-art { position: relative; min-height: 360px; }
+    .idli { position: absolute; width: 160px; height: 160px; animation: floatY 5.5s ease-in-out infinite; filter: drop-shadow(0 12px 20px rgba(0,0,0,0.12)); }
+    .idli.s1 { top: 28%; left: 8%; animation-delay: 0s; }
+    .idli.s2 { top: 8%; right: 2%; width: 110px; height: 110px; animation-duration: 6.2s; animation-delay: 0.4s; }
+    .idli.s3 { bottom: 0%; right: 24%; width: 130px; height: 130px; animation-duration: 6.8s; animation-delay: 0.8s; }
+
+    @keyframes floatY { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+
+    /* Waves */
+    .waves { position: absolute; left: 0; right: 0; bottom: -1px; height: 140px; pointer-events: none; }
+    .wave { position: absolute; left: 0; right: 0; bottom: 0; height: 140px; opacity: 0.9; }
+    .wave svg { width: 300%; height: 100%; animation: waveMove 18s linear infinite; }
+    .wave.top svg { animation-duration: 22s; opacity: 0.7; }
+    .wave.bottom { opacity: 1; }
+    @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-66.666%); } }
+
+    /* Sections */
+    section { padding: 72px 20px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-title { font-size: clamp(1.5rem, 3.2vw, 2.2rem); margin: 0 0 8px; }
+    .section-sub { color: var(--ink-2); margin: 0 0 28px; }
+
+    /* Menu cards */
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { grid-column: span 4; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; transition: transform 200ms ease, box-shadow 200ms ease; border: 1px solid rgba(0,0,0,0.06); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(220, 38, 38, 0.12); }
+    .card-top { display: flex; align-items: center; gap: 12px; }
+    .food-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(180deg, #fff, #ffecec); border: 1px solid var(--red-100); display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+    .price { margin-left: auto; font-weight: 800; color: var(--red-700); }
+    .card h3 { margin: 10px 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--ink-2); font-size: 0.98rem; }
+
+    /* About + Hours */
+    .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+    .panel { background: var(--card); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.06); }
+    .hours { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-top: 10px; }
+    .hours div { display: contents; }
+    .hours span:nth-child(odd) { color: var(--ink-2); }
+    .hours span:nth-child(even) { font-weight: 700; text-align: right; color: var(--ink); }
+
+    /* CTA */
+    .cta-band { background: linear-gradient(180deg, var(--red-600), var(--red-700)); color: #fff; border-radius: calc(var(--radius) + 6px); padding: 28px; display: grid; grid-template-columns: 1.3fr auto; align-items: center; gap: 16px; box-shadow: 0 24px 60px rgba(220, 38, 38, 0.28); border: 1px solid rgba(255,255,255,0.2); }
+    .cta-band h3 { margin: 0 0 6px; font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+    .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-white { background: #fff; color: var(--red-700); border: 0; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid rgba(255,255,255,0.45); }
+    .btn-white:hover, .btn-ghost:hover { transform: translateY(-2px); }
+
+    /* Footer */
+    footer { color: #64748b; font-size: 0.95rem; padding: 36px 20px; text-align: center; }
+
+    /* Reveal on scroll */
+    [data-reveal] { opacity: 0; transform: translateY(16px); }
+    .reveal-in { opacity: 1 !important; transform: none !important; transition: opacity 600ms ease, transform 600ms ease; }
+
+    /* Mobile */
+    .menu-toggle { display: none; }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding-bottom: 120px; }
+      .idli.s1 { left: 6%; top: 22%; }
+      .idli.s2 { right: 4%; }
+      .idli.s3 { right: 18%; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .card { grid-column: auto; }
+      .cols { grid-template-columns: 1fr; }
+      .cta-band { grid-template-columns: 1fr; text-align: center; }
+      .cta-actions { justify-content: center; }
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .idli, .wave svg { animation: none !important; }
+      .reveal-in { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#menu" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Skip to menu</a>
+
+  <header class="header" role="banner">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🍽️</div>
+        <div class="brand-name">Meena Idly Center</div>
+      </div>
+      <button class="btn menu-toggle" aria-expanded="false" aria-controls="navmenu" id="menuBtn">Menu</button>
+      <div class="nav-links" id="navmenu" role="menubar">
+        <a role="menuitem" href="#menu">Menu</a>
+        <a role="menuitem" href="#about">About</a>
+        <a role="menuitem" href="#hours">Hours & Location</a>
+        <a role="menuitem" href="#contact">Contact</a>
+        <a role="menuitem" class="btn btn-primary" href="tel:+919999999999">Call Now</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner container">
+        <div class="hero-copy" data-reveal>
+          <span class="hero-eyebrow">Fresh • Homely • Delicious</span>
+          <h1 id="hero-title">Authentic South Indian Tiffin in <span style="color:var(--red-600)">Red & White</span> style</h1>
+          <p>Steaming hot idlis, crispy dosas, fluffy pongal and more — made with care, served with love. Start your day at Meena Idly Center.</p>
+          <div class="cta">
+            <a href="#menu" class="btn btn-primary">View Menu</a>
+            <a href="#contact" class="btn btn-outline">Order / Enquire</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true" data-reveal>
+          <!-- Idli SVGs -->
+          <svg class="idli s1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g1" cx="50%" cy="45%" r="60%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#f2f2f2" />
+              </radialGradient>
+              <filter id="innerShadow" x="-50%" y="-50%" width="200%" height="200%">
+                <feOffset dx="0" dy="2"/>
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="arithmetic" k2="-1" k3="1"/>
+              </filter>
+            </defs>
+            <circle cx="100" cy="100" r="86" fill="url(#g1)" filter="url(#innerShadow)"/>
+            <circle cx="86" cy="88" r="6" fill="#bfbfbf"/>
+            <circle cx="100" cy="80" r="5" fill="#bfbfbf"/>
+            <circle cx="114" cy="92" r="7" fill="#bfbfbf"/>
+            <path d="M138 126c12-10 18-22 16-24-3-3-18 2-30 12" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <svg class="idli s2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g2" cx="50%" cy="45%" r="60%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#f6f6f6" />
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="86" fill="url(#g2)"/>
+            <circle cx="120" cy="92" r="6" fill="#c9c9c9"/>
+            <circle cx="100" cy="82" r="5" fill="#c9c9c9"/>
+          </svg>
+          <svg class="idli s3" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="g3" cx="50%" cy="45%" r="60%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#f3f3f3" />
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="86" fill="url(#g3)"/>
+            <path d="M128 119c10-8 15-18 14-19-2-3-15 2-25 9" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <!-- Waves -->
+      <div class="waves" aria-hidden="true">
+        <div class="wave top">
+          <svg preserveAspectRatio="none" viewBox="0 0 1200 120">
+            <path d="M0 0L50 5.3C100 10.7 200 21.3 300 34.7 400 48 500 64 600 61.3 700 58.7 800 37.3 900 29.3 1000 21.3 1100 26.7 1150 29.3L1200 32V120H0Z" fill="url(#grad1)"></path>
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--red-100)"/>
+                <stop offset="100%" stop-color="#ffffff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="wave bottom">
+          <svg preserveAspectRatio="none" viewBox="0 0 1200 120">
+            <path d="M0 0L50 8C100 16 200 32 300 40 400 48 500 48 600 48 700 48 800 48 900 45.3 1000 42.7 1100 37.3 1150 34.7L1200 32V120H0Z" fill="url(#grad2)"></path>
+            <defs>
+              <linearGradient id="grad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--red-200)"/>
+                <stop offset="100%" stop-color="#ffffff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Highlights -->
+    <section id="menu" class="container" aria-labelledby="menu-title">
+      <h2 class="section-title" id="menu-title">Menu Highlights</h2>
+      <p class="section-sub">Simple, classic tiffin — always fresh, always satisfying.</p>
+
+      <div class="grid" data-reveal>
+        <article class="card" aria-label="Idli">
+          <div class="card-top">
+            <div class="food-icon" aria-hidden="true">🥣</div>
+            <strong>Ghee Idli</strong>
+            <div class="price">₹40</div>
+          </div>
+          <h3>Soft & fluffy</h3>
+          <p>Two steamed idlis with ghee, sambar and coconut chutney.</p>
+        </article>
+
+        <article class="card" aria-label="Dosa">
+          <div class="card-top">
+            <div class="food-icon" aria-hidden="true">🫓</div>
+            <strong>Masala Dosa</strong>
+            <div class="price">₹70</div>
+          </div>
+          <h3>Golden & crispy</h3>
+          <p>Classic dosa stuffed with spiced potato masala. Served with chutneys.</p>
+        </article>
+
+        <article class="card" aria-label="Vada">
+          <div class="card-top">
+            <div class="food-icon" aria-hidden="true">🥯</div>
+            <strong>Medu Vada</strong>
+            <div class="price">₹50</div>
+          </div>
+          <h3>Perfect crunch</h3>
+          <p>Freshly fried urad dal vadas with sambar and chutney.</p>
+        </article>
+
+        <article class="card" aria-label="Pongal">
+          <div class="card-top">
+            <div class="food-icon" aria-hidden="true">🍚</div>
+            <strong>Ven Pongal</strong>
+            <div class="price">₹65</div>
+          </div>
+          <h3>Comfort bowl</h3>
+          <p>Creamy pongal tempered with pepper, cumin and ghee.</p>
+        </article>
+
+        <article class="card" aria-label="Podi Idli">
+          <div class="card-top">
+            <div class="food-icon" aria-hidden="true">🧂</div>
+            <strong>Podi Idli</strong>
+            <div class="price">₹55</div>
+          </div>
+          <h3>Spicy kick</h3>
+          <p>Mini idlis tossed in house podi with sesame oil.</p>
+        </article>
+
+        <article class="card" aria-label="Filter Coffee">
+          <div class="card-top">
+            <div class="food-icon" aria-hidden="true">☕</div>
+            <strong>Filter Coffee</strong>
+            <div class="price">₹30</div>
+          </div>
+          <h3>South Indian style</h3>
+          <p>Strong, aromatic and frothy — the perfect finish.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- About + Hours & Location -->
+    <section id="about" class="container" aria-labelledby="about-title">
+      <div class="cols" data-reveal>
+        <article class="panel">
+          <h2 class="section-title" id="about-title">About Meena Idly Center</h2>
+          <p class="section-sub">Family-run tiffin spot serving wholesome South Indian food since the 1990s.</p>
+          <p>We soak, grind and ferment our batter daily, simmer sambar slowly, and grind chutneys fresh. Quality ingredients and homestyle recipes make all the difference.</p>
+        </article>
+        <aside id="hours" class="panel" aria-labelledby="hours-title">
+          <h2 class="section-title" id="hours-title">Hours & Location</h2>
+          <div class="hours" aria-label="Business hours">
+            <div><span>Mon–Fri</span><span>7:00–11:30 AM, 6:30–10:00 PM</span></div>
+            <div><span>Sat–Sun</span><span>7:00–12:00 PM, 6:30–10:30 PM</span></div>
+          </div>
+          <p style="margin-top:14px;">
+            <strong>Address:</strong> 12, Market Road, Near Bus Stand, Your City
+          </p>
+          <p>
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Meena%20Idly%20Center" target="_blank" rel="noopener">Get Directions</a>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container" aria-labelledby="contact-title">
+      <div class="cta-band" data-reveal>
+        <div>
+          <h3 id="contact-title">Order or Book Catering</h3>
+          <p style="margin:0">Call or WhatsApp us for daily orders, bulk tiffin, and small events.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-white" href="tel:+919999999999" aria-label="Call now">📞 Call +91 99999 99999</a>
+          <a class="btn btn-ghost" href="https://wa.me/919999999999" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Meena Idly Center • All rights reserved
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function setupMenuToggle() {
+      const toggleButton = document.getElementById('menuBtn');
+      const navMenu = document.getElementById('navmenu');
+      if (!toggleButton || !navMenu) return;
+      toggleButton.addEventListener('click', () => {
+        const expanded = toggleButton.getAttribute('aria-expanded') === 'true';
+        toggleButton.setAttribute('aria-expanded', String(!expanded));
+        navMenu.style.display = expanded ? 'none' : 'flex';
+      });
+    })();
+
+    // Reveal on scroll
+    (function setupRevealOnScroll() {
+      const revealTargets = Array.from(document.querySelectorAll('[data-reveal]'));
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        revealTargets.forEach(el => el.classList.add('reveal-in'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealTargets.forEach(el => observer.observe(el));
+    })();
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
